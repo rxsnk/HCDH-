@@ -1,0 +1,342 @@
+#include <iostream>
+#include <string>
+#include <iomanip>
+#include <vector>
+using namespace std;
+
+// Patient struct
+struct Patient {
+    string name, address, sex, cbc, urinalysis, impression, complaint, assessment;
+    string med1, med2, med3, med4, med5, disposition, blood, heartrate, bpstatus, tempstatus, hrstatus;
+    double consult, labtest, medication;
+    int age;
+    float temperature;
+};
+
+// Vector to store patients
+vector<Patient> patientList;
+
+// Function to preload William and Jennifer
+void preloadPatients() {
+    // William Byers
+    Patient p1;
+    p1.name = "William Byers";
+    p1.age = 17;
+    p1.sex = "Male";
+    p1.address = "Matina, Davao City";
+    p1.consult = 150.00;
+    p1.labtest = 300.00;
+    p1.medication = 220.00;
+    p1.cbc = "Normal";
+    p1.urinalysis = "Normal";
+    p1.impression = "No signs of infection detected. Patient is mildly dehydrated.";
+    p1.complaint = "Dizziness and Nausea";
+    p1.assessment = "The patient experienced lightheadedness after PE Class. No underlying medical conditions reported. Symptoms likely caused by dehydration and skipping breakfast.";
+    p1.blood = "110/70";
+    p1.bpstatus = "Normal";
+    p1.temperature = 36.7;
+    p1.tempstatus = "Normal";
+    p1.heartrate = "88bpm";
+    p1.hrstatus = "Normal";
+    p1.disposition = "Advised rest, hydration, and proper meals before physical activities.";
+    p1.med1 = "Paracetamol 500mg - 1 tablet if headache occurs";
+    p1.med2 = "Oral Rehydration Salts - 1 sachet mixed in glass of water, drink once daily";
+    p1.med3 = "Multivitamins - 1 tablet daily for 7 days";
+    p1.med4 = "";
+    p1.med5 = "";
+
+    // Jennifer Suazo
+    Patient p2;
+    p2.name = "Jennifer Suazo";
+    p2.age = 64;
+    p2.sex = "Female";
+    p2.address = "Buhangin, Davao City";
+    p2.consult = 150.00;
+    p2.labtest = 300.00;
+    p2.medication = 350.00;
+    p2.cbc = "High white blood cells";
+    p2.urinalysis = "Blood detected";
+    p2.impression = "Infection detected. Patient may be dehydrated.";
+    p2.complaint = "Dizziness, Nausea, Fatigue";
+    p2.assessment = "High blood pressure and infection. Likely caused by dehydration.";
+    p2.blood = "150/95";
+    p2.bpstatus = "High BP";
+    p2.temperature = 38.2;
+    p2.tempstatus = "Fever";
+    p2.heartrate = "102 bpm";
+    p2.hrstatus = "Fast heart rate";
+    p2.disposition = "Rest, drink fluids, follow-up with doctor.";
+    p2.med1 = "Paracetamol 500mg - 1 tablet every 6 hours if fever occurs";
+    p2.med2 = "Oral Rehydration Salts (ORS) 1 sachet - mix in a glass of water and drink 2 times daily";
+    p2.med3 = "Antihypertensive medication 50mg - 1 tablet every morning for high blood pressure";
+    p2.med4 = "Multivitamins: 1 per day after breakfast for a week";
+    p2.med5 = "";
+
+    // Add to vector
+    patientList.push_back(p1);
+    patientList.push_back(p2);
+}
+
+// Create patient
+void createPatient() {
+    Patient p;
+    cin.ignore();
+    cout << "\tName: "; getline(cin, p.name);
+    cout << "\tAge: "; cin >> p.age; cin.ignore();
+    cout << "\tSex: "; getline(cin, p.sex);
+    cout << "\tAddress: "; getline(cin, p.address);
+
+    cout << "\tConsultation Fee: "; cin >> p.consult;
+    cout << "\tLaboratory Test (CBC + Urinalysis): "; cin >> p.labtest;
+    cout << "\tMedication: "; cin >> p.medication; cin.ignore();
+
+    cout << "\tComplete Blood Count (CBC): "; getline(cin, p.cbc);
+    cout << "\tUrinalysis: "; getline(cin, p.urinalysis);
+    cout << "\tImpression: "; getline(cin, p.impression);
+    cout << "\tComplaint: "; getline(cin, p.complaint);
+    cout << "\tAssessment: "; getline(cin, p.assessment);
+
+    cout << "\tBlood Pressure: "; getline(cin, p.blood);
+    cout << "\tBP Status: "; getline(cin, p.bpstatus);
+    cout << "\tTemperature: "; cin >> p.temperature; cin.ignore();
+    cout << "\tTemp Status: "; getline(cin, p.tempstatus);
+    cout << "\tHeart Rate: "; getline(cin, p.heartrate);
+    cout << "\tHR Status: "; getline(cin, p.hrstatus);
+    cout << "\tDisposition: "; getline(cin, p.disposition);
+
+    cout << "\tMedication 1: "; getline(cin, p.med1);
+    cout << "\tMedication 2: "; getline(cin, p.med2);
+    cout << "\tMedication 3: "; getline(cin, p.med3);
+    cout << "\tMedication 4: "; getline(cin, p.med4);
+    cout << "\tMedication 5: "; getline(cin, p.med5);
+
+    patientList.push_back(p);
+    cout << "\n\t\t\t\t\t   Patient added successfully!\n";
+}
+
+// Read/display patients (exact format)
+void readPatients() {
+    if(patientList.empty()) {
+        cout << "\n\t\t\t\t\t  No patients found.\n";
+        return;
+    }
+
+    for(int i = 0; i < patientList.size(); i++) {
+        Patient &p = patientList[i];
+
+        cout << "\n";
+        cout << "\t Name: " << p.name << endl;
+        cout << "\t Age: " << p.age << " years old" << endl;
+        cout << "\t Sex: " << p.sex << endl;
+        cout << "\t Address: " << p.address << endl;
+        cout << "\n";
+        cout << "\t === BILLING INFORMATION ===" << endl;
+        cout << "\n";
+        cout << "\t Consultation Fee: " << p.consult << endl;
+        cout << "\t Laboratory Test (CBC + Urinalysis): " << p.labtest << endl;
+        cout << "\t Medication: " << p.medication << endl;
+        cout << "\n";
+        cout << "\t TOTAL BILL: " << (p.consult + p.labtest + p.medication) << endl;
+        cout << "\n";
+        cout << "\t === LABORATORY RESULT ===" << endl;
+        cout << "\n";
+        cout << "\t Complete Blood Count (CBC): " << p.cbc << endl;
+        cout << "\t Urinalysis: " << p.urinalysis << endl;
+        cout << "\t Impression: " << p.impression << endl;
+        cout << "\n";
+        cout << "\t === MEDICAL RECORD ===" << endl;
+        cout << "\t Complaint: " << p.complaint << endl;
+        cout << "\t Assessment: " << p.assessment << endl;
+        cout << "\n";
+        cout << "\t Vital Signs" << endl;
+        cout << "\t Blood Pressure: " << p.blood << endl;
+        cout << "\t BP Status: " << p.bpstatus << endl;
+        cout << "\t Temperature in Celsius: " << p.temperature << endl;
+        cout << "\t Temp. Status: " << p.tempstatus << endl;
+        cout << "\t Heart Rate: " << p.heartrate << endl;
+        cout << "\t HR Status: " << p.hrstatus << endl;
+        cout << "\n";
+        cout << "\t Disposition: " << p.disposition << endl;
+        cout << "\n";
+        cout << "\t === MEDICATION ===" << endl;
+        if (!p.med1.empty()) cout << "\t 1. " << p.med1 << endl;
+        if (!p.med2.empty()) cout << "\t 2. " << p.med2 << endl;
+        if (!p.med3.empty()) cout << "\t 3. " << p.med3 << endl;
+        if (!p.med4.empty()) cout << "\t 4. " << p.med4 << endl;
+        if (!p.med5.empty()) cout << "\t 5. " << p.med5 << endl;
+        cout << "\n\n";
+    }
+}
+
+// Update patient
+
+    void updatePatient() {
+    if(patientList.empty()) {
+        cout << "\n\t\t\t\t\t  No patients to update.\n";
+        return;
+    }
+
+    int index;
+    cout << "\n\t\t\t\t\t Enter patient number to update: ";
+    cin >> index;
+    cin.ignore();
+
+    if(index < 1 || index > patientList.size()) {
+        cout << "\n\t\t\t\t\t  Invalid patient number.\n";
+        return;
+    }
+
+    Patient &p = patientList[index - 1];
+    cout << "\t\t\t\t\t      Updating patient: " << p.name << endl;
+
+    // Personal Info
+    cout << "\tNew Name: "; getline(cin, p.name);
+    cout << "\tNew Age: "; cin >> p.age; cin.ignore();
+    cout << "\tNew Sex: "; getline(cin, p.sex);
+    cout << "\tNew Address: "; getline(cin, p.address);
+
+    // Billing
+    cout << "\tNew Consultation Fee: "; cin >> p.consult;
+    cout << "\tNew Laboratory Test Fee: "; cin >> p.labtest;
+    cout << "\tNew Medication Fee: "; cin >> p.medication;
+    cin.ignore();
+
+    // Laboratory Results
+    cout << "\tNew CBC Result: "; getline(cin, p.cbc);
+    cout << "\tNew Urinalysis Result: "; getline(cin, p.urinalysis);
+    cout << "\tNew Impression: "; getline(cin, p.impression);
+
+    // Medical Record
+    cout << "\tNew Complaint: "; getline(cin, p.complaint);
+    cout << "\tNew Assessment: "; getline(cin, p.assessment);
+
+    // Vital Signs
+    cout << "\tNew Blood Pressure: "; getline(cin, p.blood);
+    cout << "\tNew BP Status: "; getline(cin, p.bpstatus);
+    cout << "\tNew Temperature: "; cin >> p.temperature; cin.ignore();
+    cout << "\tNew Temperature Status: "; getline(cin, p.tempstatus);
+    cout << "\tNew Heart Rate: "; getline(cin, p.heartrate);
+    cout << "\tNew HR Status: "; getline(cin, p.hrstatus);
+
+    // Disposition
+    cout << "\tNew Disposition: "; getline(cin, p.disposition);
+
+    // Medications
+    cout << "\tNew Medication 1: "; getline(cin, p.med1);
+    cout << "\tNew Medication 2: "; getline(cin, p.med2);
+    cout << "\tNew Medication 3: "; getline(cin, p.med3);
+    cout << "\tNew Medication 4: "; getline(cin, p.med4);
+    cout << "\tNew Medication 5: "; getline(cin, p.med5);
+
+    cout << "\t\n";
+    cout << "\n\tPatient updated successfully!\n";
+}
+
+// Delete patient
+void deletePatient() {
+    if(patientList.empty()) {
+        cout << "\n\t\t\t\t\t  No patients to delete.\n";
+        return;
+    }
+    int index;
+    cout << "\n\t\t\t\t\t Enter patient number to delete: ";
+    cin >> index;
+    if(index < 1 || index > patientList.size()) {
+        cout << "\n\t\t\t\t\t  Invalid patient number.\n";
+        return;
+    }
+    patientList.erase(patientList.begin() + (index-1));
+    cout << "\n\t\t\t\t\t  Patient deleted successfully!\n";
+}
+
+// Main
+int main() {
+    string username, password;
+    string Username = "Admin_hcdh00";
+    string Password = "hospital1951";
+    string hospitalCode = "HCDH1951";
+
+    // Hospital welcome & verification
+    
+    cout << "\t\t\t\t    =========================================\n"; //Moriones, Rein
+    cout << "\t\t\t\t          HOLY CROSS OF DAVAO HOSPITAL       \n";
+    cout << "\t\t\t\t    =========================================\n";
+    cout << "\t\t\t\t                 +++++++++++++++             \n";
+    cout << "\t\t\t\t                 +    +++++    +             \n";
+    cout << "\t\t\t\t                 +    +   +    +             \n";
+    cout << "\t\t\t\t                 +    +   +    +             \n";
+    cout << "\t\t\t\t    ++++++++++++++    +++++    ++++++++++++++\n";
+    cout << "\t\t\t\t    +                                       +\n";
+    cout << "\t\t\t\t    +        COMMITTED TO HEALING WITH      +\n";
+    cout << "\t\t\t\t    +            FAITH AND CARE             +\n";
+    cout << "\t\t\t\t    +                                       +\n";
+    cout << "\t\t\t\t    ++++++++++++++    +++++    ++++++++++++++\n";
+    cout << "\t\t\t\t                 +    +   +    +             \n";
+    cout << "\t\t\t\t                 +    +   +    +             \n";
+    cout << "\t\t\t\t                 +    +++++    +             \n";
+    cout << "\t\t\t\t                 +++++++++++++++             \n";
+    cout << "\t\t\t\t    =========================================\n";
+    cout << "\t\t\t\t              EX FIDE AD VERITATEM!           \n";
+    cout << "\t\t\t\t    =========================================\n";
+    
+    
+    cout << "\t\t\t\t    =========================================\n";
+    cout << "\t\t\t\t          HOLY CROSS OF DAVAO HOSPITAL       \n";
+    cout << "\t\t\t\t    =========================================\n";
+
+    while(true) {
+        cout << "\t\t\t\t Please enter the hospital verification code: ";
+        cin >> hospitalCode;
+
+        if(hospitalCode != "HCDH1951") {
+            cout << "\n\t\t\t\t\t\t  Verification failed!\n";
+            cout << "\t\t\t\t Invalid code. Please contact the hospital admin.\n";
+        } else {
+            cout << "\n\t\t\t\t\t     Verification successful!\n";
+            cout << "\t\t\t\t\t   You may now proceed to Log In.\n";
+            cout << "       = = = = = = = = = = = = = = = Welcome to The Holy Cross of Davao Hospital = = = = = = = = = = = = = = = " << endl; //Goka, Izalene Kyla
+            cout << "\n";
+            cout << "\n";
+            cout << "\t\t\t\t\t\t< < <[ LOG IN ]> > >\n" << endl;
+            cout << "\t\t\t\t\tEnter your username: ";
+            cin >> Username;
+            cout << "\t\t\t\t\tEnter your password: ";
+            cin >> Password;
+
+            if (Username == "Admin_hcdh00" && Password == "hospital1951") {
+                cout << "\n\t\t\t\t     > > > You're officially Logged in < < <\n";
+
+                preloadPatients(); // Load William & Jennifer
+
+                // CRUD Menu
+                char option;
+                do {
+                    cout << "\n\t\t\t\t\t   --- Patient Management ---\n";
+                    cout << "\t\t\t\t\t       C: Create Patient\n\t\t\t\t\t       R: Read Patients\n\t\t\t\t\t       U: Update Patient\n\t\t\t\t\t       D: Delete Patient\n\t\t\t\t\t       E: Exit\n";
+                    cout << "\t\t\t\t\t      Choose an option: ";
+                    cin >> option; cin.ignore();
+
+                    switch(option) {
+                        case 'C': case 'c': createPatient(); break;
+                        case 'R': case 'r': readPatients(); break;
+                        case 'U': case 'u': updatePatient(); break;
+                        case 'D': case 'd': deletePatient(); break;
+                        case 'E': case 'e': cout << "\t\t\t\t\t  Exiting patient management...\n"; break;
+                        default: cout << "\n\t\t\t\t\t\tInvalid option.\n";
+                    }
+
+                } while(option != 'E' && option != 'e');
+
+                break;
+            } else if (Username != "Admin_hcdh00" && Password == "hospital1951") {
+                cout << "\n\t\t\t\t    Login failed! Incorrect username." << endl;
+            } else if (Username == "Admin_hcdh00" && Password != "hospital1951") {
+                cout << "\n\t\t\t\t    Login failed! Incorrect password." << endl;
+            } else {
+                cout << "\n\t\t\t\t    Login failed! Both username and password are incorrect." << endl;
+            }
+        }
+    }
+
+    return 0;
+}
